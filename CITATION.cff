@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The absorption time of a card shuffling process of Lewis and Rai"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Lewis and Rai studied a process on decks of n red and n black cards: if the top card and the bottom card have
+  different colors, the top card goes to the bottom, otherwise it is inserted at a random place. They conjectured
+  that the expected number of moves until the colors alternate is at most C n^2 + o(n^2) for all starting decks,
+  with an absolute constant C of at most 2. This repository has a paper that proves the conjecture with the best
+  constant pi^2/6, and two programs that check it on small decks. Not peer reviewed. The programs are under the MIT
+  License. The paper and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - card shuffling
+  - absorbing Markov chain
+  - absorption time
+  - top-to-random shuffle

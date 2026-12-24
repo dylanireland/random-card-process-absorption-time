@@ -1,0 +1,416 @@
+% The absorption time of a card shuffling process of Lewis and Rai. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The absorption time of a card shuffling process of Lewis and Rai}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\EE}{\mathrm E}
+\newcommand{\PP}{\mathrm P}
+\newcommand{\Hh}{H^{(2)}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The absorption time of a card shuffling process]{The absorption time of a card shuffling process of Lewis and Rai}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{60J10, 60C05, 60F05}
+\keywords{card shuffling, absorbing Markov chain, absorption time, top-to-random shuffle}
+
+\begin{document}
+
+\begin{abstract}
+Lewis and Rai studied the following process on a deck of $n$ red and $n$ black cards. If the top card and the bottom
+card have different colors, the top card goes to the bottom. If they have the same color, the top card is inserted at
+a uniformly random place. They conjectured that for every starting deck the expected number of moves until the colors
+alternate is at most $Cn^2+o(n^2)$ with an absolute constant $C\le2$, and proved an upper bound of order $n^2\log n$.
+We find the expected number of moves for every starting deck up to $O(n\log n)$. Its largest value and its average over
+all decks are both equal to $\frac{\pi^2}6n^2+O(n\log n)$. So the conjecture is true, and $\pi^2/6$ is the best constant. The
+proof follows one number, the sum of the positions of all pairs of neighbors of the same color, which falls by a fixed
+amount in every deterministic move. It also gives the limit law of the number of moves and, for $m$ red and $n>m$ black
+cards, the expected time until no two red cards are neighbors, a question of Lewis and Rai.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The process}
+
+Take a deck of $n$ red and $n$ black cards, and write it as a word $c_1c_2\cdots c_{2n}$ with $n$ letters $0$ for the red
+cards and $n$ letters $1$ for the black ones. The card $c_1$ is on top of the deck, and $c_{2n}$ is at the bottom. Lewis
+and Rai \cite{LR} introduced the following process. If $c_1\ne c_{2n}$, the top card goes to the bottom, and the new deck is
+$c_2c_3\cdots c_{2n}c_1$. This is a \emph{d-move} (d for deterministic). If $c_1=c_{2n}$, the top card is taken out and becomes
+the $j$-th card of the new deck $c_2\cdots c_j\,c_1\,c_{j+1}\cdots c_{2n}$, where the place $j$ is uniformly distributed on
+$\{1,2,\dots,2n\}$ and independent of everything before. This is an \emph{r-move} (r for random). For $j=1$ the deck does not
+change, and for $j=2n$ the top card goes to the bottom.
+
+In the two decks $0101\cdots01$ and $1010\cdots10$ the colors alternate. They admit only d-moves, which lead from one of them
+to the other. From every other deck the process reaches one of these two with probability $1$ \cite[Corollary 2.4]{LR}. Let
+$\lambda_D$ be the expected number of moves from the deck $D$ until this happens.
+
+Place the deck on a circle, such that the top card follows the bottom card. The \emph{tier} of the deck \cite[Section 2]{LR}
+is the number of pairs of neighbors on this circle that are both red. If the red cards form $b$ blocks on the circle, then
+so do the black cards, and there are $n-b$ pairs of red neighbors and just as many pairs of black neighbors. So the two
+colors play the same role, and the tier is one of the numbers $0,1,\dots,n-1$. Tier $0$ consists of the two decks with
+alternating colors, and the deck $0^n1^n$ is in tier $n-1$.
+
+\subsection{The question}
+
+For $K\ge0$ let $H_K=\sum_{k=1}^K\frac1k$ and $\Hh_K=\sum_{k=1}^K\frac1{k^2}$. Empty sums are $0$. Lewis and Rai proved, in
+a slightly sharper form, that
+\[
+  n^2+2nH_K-\tfrac43n\;\le\;\lambda_D\;\le\;(2H_K-1)n^2-\bigl(K-\tfrac{14}3\bigr)n
+\]
+for every deck $D$ in a tier $K\ge1$ \cite[Theorem 4.6 and Corollary 5.5]{LR}. In the high tiers the lower bound has the
+order $n^2$ and the upper bound the order $n^2\log n$. For tier $1$ they found an exact formula \cite[Corollary 3.6]{LR}.
+They also showed that the expected number of r-moves is exactly $2nH_K$ \cite[Theorem 6.2]{LR}, so for large $n$ nearly all
+moves are d-moves. Exact values for $n\le7$ and simulations for $n=26$ led them to the following conjecture.
+
+\begin{conjecture}[Lewis and Rai {\cite[Conjecture 6.1]{LR}}]\label{conj}
+There is an absolute constant $C\le2$ with $\max_D\lambda_D\le Cn^2+o(n^2)$ as $n\to\infty$, where $D$ runs through all
+decks with $n$ red and $n$ black cards.
+\end{conjecture}
+
+The numbers of theorems, sections and tables of \cite{LR} are those of the arXiv version. The text of the published version,
+which has another title, was not accessible to us.
+
+\subsection{The results}
+
+\begin{theorem}\label{thm:main}
+Let $D$ be a deck with $n$ red and $n$ black cards in tier $K$. Then
+\[
+  \Bigl(n^2+\frac n2\Bigr)\Hh_K-2nH_K\;\le\;\lambda_D\;\le\;\Bigl(n^2+\frac n2\Bigr)\Hh_K+4nH_K .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:max}
+The largest value of $\lambda_D$ and the average of $\lambda_D$ over all decks with $n$ red and $n$ black cards are both
+equal to $\frac{\pi^2}6n^2+O(n\log n)$. In particular, Conjecture~\ref{conj} is true with $C=\frac{\pi^2}6=1.6449\dots$ and
+with no smaller constant.
+\end{corollary}
+
+Section~\ref{sec:law} shows that the number of moves from the deck $0^n1^n$, divided by $n^2$, converges in distribution to
+$\sum_{k\ge1}X_k/k^2$ with independent exponential random variables $X_k$ of mean $1$. So this number is not concentrated near
+its mean. Section~\ref{sec:unbalanced} treats decks with more black than red cards, a question from
+\cite[Section 6.3]{LR}.
+
+\subsection{The idea}
+
+We number the $2n$ gaps between neighbors on the circle by $0,1,\dots,2n-1$, beginning with the gap between the bottom and
+the top card. Let $s$ be the sum of the numbers of those gaps whose two cards have the same color. In tier $k$ there are
+$2k$ such gaps. A d-move does not change the order of the cards on the circle. It only moves the cut between bottom and top
+on by one card, so $s$ falls by exactly $2k$. In an r-move one of the $2k$ gaps goes from the cut to a random place, which
+raises $s$ by about $n$ on average. Such a move leads to tier $k-1$ with probability $k/(2n)$. So there are about $2n/k$
+r-moves in tier $k$. They raise $s$ by about $2n^2/k$, and it takes about $(2n^2/k)/(2k)=n^2/k^2$ d-moves to bring $s$ down
+again. The sum over $k$ is the main term in Theorem~\ref{thm:main}.
+
+\section{Doubles and their positions}\label{sec:doubles}
+
+Let $D=c_1c_2\cdots c_{2n}$ be a deck. For $1\le i\le2n-1$ let \emph{gap $i$} be the gap between $c_i$ and $c_{i+1}$, and let
+\emph{gap $0$}, the \emph{cut}, be the gap between $c_{2n}$ and $c_1$ on the circle. A gap is a \emph{double} if its two
+cards have the same color, and this is the color of the double. A deck in tier $k$ has $k$ red and $k$ black doubles. Let
+$s(D)$ be the sum of the numbers of all doubles of $D$. So $0\le s(D)\le2k(2n-1)$ in tier $k$. The next move is an r-move if
+gap $0$ is a double, and a d-move otherwise. Figure~\ref{fig:circle} shows an example.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.75,
+    rc/.style={circle,draw=black,fill=white,minimum size=11pt,inner sep=0pt},
+    bc/.style={circle,draw=black,fill=black,minimum size=11pt,inner sep=0pt}]
+  \begin{scope}
+    \node[rc] (a1) at (67.5:1.5) {};
+    \node[bc] (a2) at (22.5:1.5) {};
+    \node[bc] (a3) at (-22.5:1.5) {};
+    \node[rc] (a4) at (-67.5:1.5) {};
+    \node[bc] (a5) at (-112.5:1.5) {};
+    \node[bc] (a6) at (-157.5:1.5) {};
+    \node[rc] (a7) at (157.5:1.5) {};
+    \node[rc] (a8) at (112.5:1.5) {};
+    \draw (a1)--(a2) (a3)--(a4) (a4)--(a5) (a6)--(a7);
+    \draw[line width=2.4pt] (a8)--(a1) (a2)--(a3) (a5)--(a6) (a7)--(a8);
+    \draw[dashed] (90:1.2)--(90:2.25);
+    \foreach \i in {0,1,2,3,4,5,6,7} \node at (90-45*\i:0.98) {\small $\i$};
+    \node at (62:2.0) {\small top};
+    \node at (120:2.1) {\small bottom};
+  \end{scope}
+  \draw[->] (2.6,0)--(4.4,0);
+  \node at (3.5,0.32) {\small $j=5$};
+  \begin{scope}[xshift=5.25cm]
+    \node[bc] (d1) at (67.5:1.5) {};
+    \node[bc] (d2) at (22.5:1.5) {};
+    \node[rc] (d3) at (-22.5:1.5) {};
+    \node[bc] (d4) at (-67.5:1.5) {};
+    \node[rc] (d5) at (-112.5:1.5) {};
+    \node[bc] (d6) at (-157.5:1.5) {};
+    \node[rc] (d7) at (157.5:1.5) {};
+    \node[rc] (d8) at (112.5:1.5) {};
+    \draw (d8)--(d1) (d2)--(d3) (d3)--(d4) (d4)--(d5) (d5)--(d6) (d6)--(d7);
+    \draw[line width=2.4pt] (d1)--(d2) (d7)--(d8);
+    \draw[dashed] (90:1.2)--(90:2.25);
+    \foreach \i in {0,1,2,3,4,5,6,7} \node at (90-45*\i:0.98) {\small $\i$};
+    \node at (62:2.0) {\small top};
+    \node at (120:2.1) {\small bottom};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the deck $01101100$ in tier $2$. The red cards are white, the dashed line is the cut, and the thick lines are
+the doubles, so $s=0+2+5+7=14$. Right: the deck $11010100$ in tier $1$ after the r-move with $j=5$, with $s=1+7=8$.}
+\label{fig:circle}
+\end{figure}
+
+\begin{lemma}\label{lem:d}
+A d-move from a deck $D$ in tier $k$ leads to a deck $D'$ in tier $k$ with $s(D')=s(D)-2k$.
+\end{lemma}
+
+\begin{proof}
+For $1\le i\le2n-1$ gap $i$ of $D$ becomes gap $i-1$ of $D'$, and gap $0$, which is not a double, becomes gap $2n-1$. So the
+doubles stay the same, and the number of each of them falls by $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:r}
+Let $D$ be a deck in tier $k$ with $c_1=c_{2n}$, and let $D'$ be the deck after the r-move with the place $j$. Let $e$ be the
+number of doubles of $D$ among the gaps $1,2,\dots,j-1$. Then $0\le e\le2k-1$.
+\begin{enumerate}
+\item[(a)] If gap $j$ of $D$ is a double and its color is not the color of $c_1$, then $D'$ is in tier $k-1$, and
+$s(D')=s(D)-e-j$. This is the case for exactly $k$ of the $2n$ places $j$.
+\item[(b)] For all other places $j$, also for $j=2n$, the deck $D'$ is in tier $k$, and $s(D')=s(D)-e+P$ with $P=j-1$ or
+$P=j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $c$ be the color of $c_1$ and $c_{2n}$. Gap $0$ is a double of color $c$. So at most $2k-1$ doubles lie at other gaps, and
+among them are all $k$ doubles of the other color. This gives the bound for $e$ and the number of places in (a). It remains
+to compare $D'$ with $D$.
+
+\emph{The places $j=1$ and $j=2n$.} For $j=1$ the deck does not change. Gap $1$ lies beside $c_1$, so it is not a double of the
+other color. This is (b) with $e=0$ and $P=0=j-1$. For $j=2n$ the top card goes to the bottom. As in Lemma~\ref{lem:d}, gap
+$i$ becomes gap $i-1$ for $1\le i\le2n-1$. So the numbers of $e=2k-1$ doubles fall by $1$, and the double at gap $0$ comes to
+gap $2n-1$. This is (b) with $P=2n-1=j-1$.
+
+\emph{The places $2\le j\le2n-1$.} Now $D'=c_2\cdots c_j\,c_1\,c_{j+1}\cdots c_{2n}$. The gap between $c_i$ and $c_{i+1}$ has the
+number $i$ in $D$ and the number $i-1$ in $D'$ if $2\le i\le j-1$, and it has the number $i$ in both decks if
+$j+1\le i\le2n-1$. One of these two ranges is empty if $j=2$ or $j=2n-1$. Gap $1$ of $D$ lies between $c_1$ and $c_2$, and gap $0$
+of $D'$ lies between $c_{2n}$ and $c_2$. Since $c_1$ and $c_{2n}$ both have color $c$, either both of these gaps are doubles of
+color $c$ or none of them is a double. So the $e$ doubles of $D$ at the gaps $1,\dots,j-1$ become doubles of $D'$ of the same
+colors, with numbers that are smaller by $1$, and the doubles beyond gap $j$ keep their numbers. What is left are the gaps $0$
+and $j$ of $D$ and the gaps $j-1$ and $j$ of $D'$. In $D$, gap $0$ is a double of color $c$, and gap $j$ lies between $c_j$ and
+$c_{j+1}$. In $D'$, the gaps $j-1$ and $j$ lie on the two sides of $c_1$, next to $c_j$ and to $c_{j+1}$.
+\begin{itemize}
+\item If neither $c_j$ nor $c_{j+1}$ has color $c$, then gap $j$ of $D$ is a double of the other color, and the gaps $j-1$
+and $j$ of $D'$ are not doubles. So one double of each color is lost, and their numbers are $0$ and $j$. This is (a).
+\item If exactly one of $c_j$ and $c_{j+1}$ has color $c$, then gap $j$ of $D$ is not a double, and exactly one of the gaps
+$j-1$ and $j$ of $D'$ is a double, of color $c$. This is (b), with $P=j-1$ if $c_j$ has color $c$, and $P=j$ otherwise.
+\item If both $c_j$ and $c_{j+1}$ have color $c$, then gap $j$ of $D$ and the gaps $j-1$ and $j$ of $D'$ are doubles of color
+$c$. This is (b) with $P=j-1$.
+\end{itemize}
+In (b) the deck $D'$ has as many doubles of each color as $D$, so it is in tier $k$.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+Let the process start with a deck $D$ in tier $K\ge1$. For $K=0$ there is nothing to show. We call an r-move a \emph{success} if
+it leads to the next lower tier. By Lemma~\ref{lem:r} an r-move in tier $k$ is a success with probability $k/(2n)$, whatever
+happened before \cite[Theorem 4.2]{LR}. In a tier $k\ge1$ there are at most $2n-1$ d-moves in a row, because the numbers of all
+doubles fall in each of them. So the process passes through the tiers $K,K-1,\dots,1$ and reaches tier $0$ with
+probability $1$.
+
+For $1\le k\le K$ let $r_k$ and $d_k$ be the numbers of r-moves and of d-moves that start in tier $k$. The last one of
+these r-moves is the success. So $r_1,\dots,r_K$ are independent, $r_k$ has the geometric distribution with success
+probability $k/(2n)$, and $\EE r_k=2n/k$. Let $W_k$ be the sum of the places $j$ of these $r_k$ moves. The place of the
+$i$-th r-move in tier $k$ is independent of everything that happened before this move, and in particular of the event
+$r_k\ge i$ that the move takes place. Therefore
+\begin{equation}\label{eq:EW}
+  \EE W_k=\sum_{i\ge1}\PP(r_k\ge i)\,\frac{2n+1}2=\frac{2n+1}2\,\EE r_k=\frac{n(2n+1)}k .
+\end{equation}
+Finally, let $s_k$ be the value of $s$ when the process enters tier $k$. So $s_K=s(D)$ and $s_0=0$.
+
+\begin{lemma}\label{lem:tier}
+For $1\le k\le K$ we have
+\begin{equation}\label{eq:tier}
+  s_k-s_{k-1}+W_k-2k\,r_k-4n\;\le\;2k\,d_k\;\le\;s_k-s_{k-1}+W_k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We add up all changes of $s$ from the moment when the process enters tier $k$ to the moment when it enters tier $k-1$. By
+Lemma~\ref{lem:d} every d-move contributes $-2k$. By Lemma~\ref{lem:r} an r-move that stays in tier $k$ contributes $P-e$,
+which is at most $j$ and at least $j-1-(2k-1)=j-2k$. The success contributes $-e-j=j-(e+2j)$, which is at most $j$ and at
+least $j-2k-4n$, since $e\le2k-1$ and $j\le2n-1$. So $s_{k-1}-s_k$, the sum of all changes, lies between
+$-2k\,d_k+W_k-2k\,r_k-4n$ and $-2k\,d_k+W_k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $T=\sum_{k=1}^K(r_k+d_k)$ be the number of moves until the colors alternate, so $\lambda_D=\EE T$. We divide
+\eqref{eq:tier} by $2k$, add $r_k$, and take the sum over all $k$. With
+\begin{equation}\label{eq:A}
+  A=\sum_{k=1}^K\frac{s_k-s_{k-1}}{2k}=\frac{s_K}{2K}+\sum_{k=1}^{K-1}\frac{s_k}{2k(k+1)}
+\end{equation}
+this gives $A+\sum_k\frac{W_k}{2k}-2nH_K\le T\le A+\sum_k\frac{W_k}{2k}+\sum_kr_k$. The second form of $A$ is a summation by
+parts, which uses $s_0=0$. Since $0\le s_k\le2k(2n-1)$, its first term lies between $0$ and $2n-1$, and the term for $k$ lies
+between $0$ and $\frac{2n-1}{k+1}$. So $0\le A\le2nH_K$, and we get
+\begin{equation}\label{eq:T}
+  \sum_{k=1}^K\frac{W_k}{2k}-2nH_K\;\le\;T\;\le\;\sum_{k=1}^K\frac{W_k}{2k}+2nH_K+\sum_{k=1}^Kr_k .
+\end{equation}
+Now we take expectations. By \eqref{eq:EW} the expectation of $\frac{W_k}{2k}$ is $(n^2+\frac n2)\frac1{k^2}$, and the
+expectation of $\sum_kr_k$ is $2nH_K$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:max}]
+Since $\Hh_K<\frac{\pi^2}6$ and $K\le n-1$, all values of $\lambda_D$ are at most $\frac{\pi^2}6n^2+O(n\log n)$. For the lower
+bounds we use $\frac{\pi^2}6-\Hh_K=\sum_{i>K}\frac1{i^2}\le\frac2{K+1}$. For $K=0$ this says $\frac{\pi^2}6\le2$, and for $K\ge1$
+the sum is less than $\sum_{i>K}\frac1{i(i-1)}=\frac1K$. For the deck $0^n1^n$ in tier $n-1$ Theorem~\ref{thm:main} gives
+$\lambda_D\ge(n^2+\frac n2)(\frac{\pi^2}6-\frac2n)-2nH_{n-1}$.
+
+For the average it is enough to consider the decks with a red top card. There are $\binom{n-1}k\binom nk$ of them in tier $k$
+\cite[Proposition 2.6]{LR}, and $\binom{2n-1}n$ altogether. Since $\frac1{k+1}\binom{n-1}k=\frac1n\binom n{k+1}$, the average
+of $\frac1{K+1}$ over all decks is
+\[
+  \frac1{n\binom{2n-1}n}\sum_{k=0}^{n-1}\binom n{k+1}\binom n{n-k}=\frac{\binom{2n}{n+1}}{n\binom{2n-1}n}=\frac2{n+1}.
+\]
+So the average of $\Hh_K$ is at least $\frac{\pi^2}6-\frac4{n+1}$, and the average of $\lambda_D$ is at least
+$(n^2+\frac n2)(\frac{\pi^2}6-\frac4{n+1})-2nH_{n-1}$.
+\end{proof}
+
+\section{The distribution of the number of moves}\label{sec:law}
+
+\begin{theorem}\label{thm:law}
+Let $X_1,X_2,\dots$ be independent exponential random variables with mean $1$. For every $n\ge2$ let $D_n$ be a deck with $n$
+red and $n$ black cards in a tier $K_n\ge1$, and let $T_n$ be the number of moves from $D_n$ until the colors alternate. If
+$K_n\to K\in\{1,2,\dots\}\cup\{\infty\}$, then $T_n/n^2$ converges in distribution to $\sum_{k=1}^KX_k/k^2$, and its variance
+converges to $\sum_{k=1}^K1/k^4$.
+\end{theorem}
+
+For $K=\infty$, for example for the decks $0^n1^n$, the limit has mean $\frac{\pi^2}6$, variance
+$\frac{\pi^4}{90}=1.0823\dots$, and the distribution function $1+2\sum_{m\ge1}(-1)^me^{-m^2x}$ for $x>0$. This is the law of
+$2Y^2$ if $Y$ has the limit distribution of the Kolmogorov-Smirnov statistic, see \cite[Section 4]{BPY}.
+
+\begin{proof}
+We use the notation of Section~\ref{sec:proof} for $D=D_n$ and $T=T_n$. A place $j$ has the mean $\mu=n+\frac12$ and the
+variance $\frac{4n^2-1}{12}<\frac{n^2}3$. We number the r-moves of all tiers together in the order of time. Let $j_i$ be the
+place of the $i$-th one and $\kappa_i$ its tier, let $R=\sum_kr_k$ be their number, and let
+$M=\sum_{i=1}^R\frac{j_i-\mu}{2\kappa_i}$. Then $\sum_k\frac{W_k}{2k}=\mu\sum_k\frac{r_k}{2k}+M$. Whether the $i$-th r-move takes
+place, and in which tier, is decided before $j_i$ is chosen. So the terms of $M$ have mean $0$ and are pairwise uncorrelated,
+and
+\[
+  \EE M^2=\frac{4n^2-1}{12}\sum_{k=1}^K\frac{\EE r_k}{4k^2}<\frac{n^3}6\sum_{k=1}^K\frac1{k^3}<\frac{n^3}4 .
+\]
+Since $\mu\frac{r_k}{2k}$ and $\frac n2\cdot\frac{r_k}k$ differ by less than $r_k$, \eqref{eq:T} gives
+$|T-\frac n2\sum_k\frac{r_k}k|\le|M|+2nH_K+2R$. The mean of $R$ is $2nH_K$, and its variance is at most
+$\sum_k(\frac{2n}k)^2<8n^2$. So the second moment of $T-\frac n2\sum_k\frac{r_k}k$ is $O(n^3)$, uniformly in $D$. Hence
+$T_n/n^2-Y_n$ converges to $0$ in mean square, where
+\[
+  Y_n=\sum_{k=1}^{K_n}\frac1{k^2}\cdot\frac{k\,r_k}{2n} .
+\]
+The variables $r_k$ are independent. For fixed $k$ and $n\to\infty$ we have $\PP(\frac{k\,r_k}{2n}>x)\to e^{-x}$ for all
+$x\ge0$, so $\frac{k\,r_k}{2n}$ converges in distribution to $X_k$. The terms of $Y_n$ with $k>m$ have together a mean of at
+most $\sum_{k>m}\frac1{k^2}<\frac1m$. Hence $Y_n$ converges in distribution to $\sum_{k=1}^KX_k/k^2$, and so does $T_n/n^2$.
+The variance of $Y_n$ is $\sum_{k=1}^{K_n}\frac1{k^4}(1-\frac k{2n})$. It converges to $\sum_{k=1}^K\frac1{k^4}$, and the
+variance of $T_n/n^2$ has the same limit.
+\end{proof}
+
+\section{Decks with more black than red cards}\label{sec:unbalanced}
+
+Now let the deck have $m\ge1$ red and $m+a$ black cards with $a\ge0$. The moves are the same as before, with $N=2m+a$ in place
+of $2n$. A deck in tier $k$, that is, with $k$ red doubles, has $k+a$ black doubles. In tier $0$ no two red cards are
+neighbors on the circle, and the process never leaves this tier. Let $\lambda_D$ now be the expected number of moves until
+tier $0$ is reached. Lewis and Rai asked for bounds for it \cite[Section 6.3]{LR}.
+
+\begin{theorem}\label{thm:unbalanced}
+Let $D$ be a deck in tier $K$ with $m$ red and $m+a$ black cards, and let $N=2m+a$. Then
+\[
+  \Bigl|\,\lambda_D-\frac{N(N+1)}4\sum_{k=1}^K\frac1{k(k+a)}\,\Bigr|\le2NH_K .
+\]
+\end{theorem}
+
+If $a\ge1$ is fixed and $m\to\infty$, then the largest value of $\lambda_D$ is $\frac{H_a}am^2+O(m\log m)$, because
+$\sum_{k\ge1}\frac1{k(k+a)}=\frac{H_a}a$. So a single additional black card lowers the constant from $\frac{\pi^2}6$ to $1$.
+
+\begin{proof}
+We follow Section~\ref{sec:proof} and count the two colors separately. For tier $k$ let $k_0=k$ and $k_1=k+a$ be the numbers of
+red and of black doubles, let $d_k$ be the number of d-moves, let $r_k^c$ for $c\in\{0,1\}$ be the number of r-moves whose top
+card has color $c$, let $W_k^c$ be the sum of their places, and let $r_k=r_k^0+r_k^1$. Let $s_k^c$ be the sum of the numbers of
+all doubles of color $c$ when the process enters tier $k$. Lemmas~\ref{lem:d} and~\ref{lem:r} hold for these decks with the
+same proofs, also for each color separately. So a d-move lowers the sum for the color $c$ by $k_c$. An r-move with the place
+$j$ changes it by at most $j$ and at least $j-k_c$ if the top card has color $c$, and by at most $0$ and at least $-k_c$ if
+not. Only the success can lower it further, by at most $N$. As in Lemma~\ref{lem:tier} we get
+\begin{equation}\label{eq:tierc}
+  s_k^c-s_{k-1}^c+W_k^c-k_cr_k-N\;\le\;k_cd_k\;\le\;s_k^c-s_{k-1}^c+W_k^c\qquad(c=0,1).
+\end{equation}
+We divide this by $2k_c$, take the sum over $c$, add $r_k$, and take the sum over $k$. Since
+$\frac N{2k_0}+\frac N{2k_1}\le\frac Nk$, the number $T$ of all moves satisfies
+\[
+  A+\sum_{k,c}\frac{W_k^c}{2k_c}-NH_K\;\le\;T\;\le\;A+\sum_{k,c}\frac{W_k^c}{2k_c}+\sum_kr_k\qquad\text{with}\qquad
+  A=\sum_{k,c}\frac{s_k^c-s_{k-1}^c}{2k_c}.
+\]
+The color of the top card is known before the place is chosen, so $\EE W_k^c=\frac{N+1}2\EE r_k^c$ as in \eqref{eq:EW}. An
+r-move whose top card has color $c$ is a success with probability $k_{1-c}/N$, and there is exactly one success in tier $k$.
+Hence $k_1\EE r_k^0+k_0\EE r_k^1=N$, and
+\[
+  \EE\sum_c\frac{W_k^c}{2k_c}=\frac{N+1}{4k_0k_1}\bigl(k_1\EE r_k^0+k_0\EE r_k^1\bigr)=\frac{N(N+1)}{4k(k+a)} .
+\]
+Moreover $\EE r_k\le\frac Nk$, because $k_1\ge k_0=k$. So it is enough to show that $-NH_K\le A\le NH_K$. We sum by parts as in
+\eqref{eq:A} and use $0\le s_k^c\le k_c(N-1)$. The part of $A$ with $c=0$ lies between $0$ and $\frac N2H_K$. The part with
+$c=1$ has the additional term $-\frac{s_0^1}{2(a+1)}$, because there are $a$ black doubles in tier $0$. This term lies between
+$-\frac N2$ and $0$, and the rest again lies between $0$ and $\frac N2H_K$.
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+The proofs do not use the two ancillary Python programs, which need no packages and less than a minute each. The program
+\file{verify.py} computes $\lambda_D$ without rounding for all decks with $n\le6$ and, for $a\ge1$, with at most $11$ cards, and
+compares it with Theorems~\ref{thm:main} and~\ref{thm:unbalanced}. It also checks Lemmas~\ref{lem:d} and~\ref{lem:r} for all
+decks with at most $12$ cards. The program \file{second\_check.py} shares no code with it. It finds $\lambda_D$ for $n\le8$ by
+iteration, and it carries out the process with up to $200$ cards and tests \eqref{eq:tier}, \eqref{eq:T} and \eqref{eq:tierc} in
+every run.
+
+Three of the exact values for $n\le5$ in \cite[Table 1]{LR} seem to be slips. All others agree with ours. For $n=3$ the
+smallest value in tier $2$ is $\frac{113}7$ and not $\frac{95}7$, since the deck $000111$ with $\lambda_D=\frac{120}7$ goes to the
+deck $001110$ in one d-move. For $n=4$ and $n=5$ the largest value in the highest tier is not the one of $0^n1^n$, but the
+larger one that the same table gives for $01111000$ and $0011111000$.
+
+\section{Questions}\label{sec:questions}
+
+\emph{The second term.} We expect that $\lambda_D=n^2\Hh_K+\frac23nH_K+O(n)$ for all decks. A double that was put at a random
+place and moves towards the cut has on average the number $\frac23n$. So $s_k$ should be about $\frac43kn$, and $\EE A$ in the
+proof of Theorem~\ref{thm:main} about $\frac23nH_K$. The other terms of the order $nH_K$ seem to cancel if one takes exact
+expectations in Lemma~\ref{lem:r}. For $0^n1^n$ with $n=5,25,50,100$ the simulations in \file{second\_check.py} give differences
+$\lambda_D-n^2\Hh_K-\frac23nH_K$ between $1.1n$ and $1.6n$. A proof may be possible with $s^2$ and the sum of the squares of
+the numbers of all doubles in place of $s$.
+
+\emph{The worst deck.} For $2\le n\le8$ the largest value of $\lambda_D$ belongs to a deck $0^i1^n0^{n-i}$, with
+$i=2,1,1,2,2,3,4$. Is this so for all $n$, and does $i/n$ converge to $\frac12$?
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BPY}
+P. Biane, J. Pitman, and M. Yor, Probability laws related to the Jacobi theta and Riemann zeta functions, and Brownian
+excursions, \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{38} (2001), 435-465.
+\href{https://arxiv.org/abs/math/9912170}{arXiv:math/9912170}.
+
+\bibitem{LR}
+J. B. Lewis and M. Rai, An absorbing version of the top-to-random shuffle, \emph{Involve} \textbf{17} (2024), no. 4, 603-632,
+\href{https://doi.org/10.2140/involve.2024.17.603}{doi:10.2140/involve.2024.17.603}. Quoted from the preprint of June 2022,
+\emph{A random card shuffling process}, \href{https://arxiv.org/abs/2206.04614}{arXiv:2206.04614}.
+
+\end{thebibliography}
+
+\end{document}
