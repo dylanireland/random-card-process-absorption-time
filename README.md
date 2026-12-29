@@ -79,8 +79,7 @@ also tests the steps of the proof on all decks with up to 12 cards.
     python3 second_check.py
 
 This takes less than a minute. It shares no code with the first program, finds the averages for up to 8 cards of
-each color in another way, and plays the process many times with up to 200 cards. Both programs run on GitHub
-after every change.
+each color in another way, and plays the process many times with up to 200 cards.
 
 The programs only cover small decks. That the statement holds for every n rests on the proof, which does not use
 them.
