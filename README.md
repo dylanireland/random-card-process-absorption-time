@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2701.00420](https://hexagonmath.org/2701.00420).
 
 J. B. Lewis and M. Rai studied a simple way to move red and black cards around that always ends with a deck in
 which the colors alternate [1]. They conjectured how many moves this takes at most on average. The paper in this
