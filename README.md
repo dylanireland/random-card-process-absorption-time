@@ -89,7 +89,8 @@ them.
 - Lewis and Rai [1] introduced the process and made the conjecture. They showed that the number of red pairs never
   goes up, that a random insertion lowers it with chance k/(2n), and that there are 2n (1 + 1/2 + ... + 1/K) random
   insertions on average if the deck has K red pairs at the beginning. They found an exact formula for K = 1.
-- Only the preprint of [1] was available for this work, not the text in the journal.
+- The work was done with the preprint of [1]. The conjecture is unchanged in the journal version (Conjecture 6.1, page
+  628), which Joel Brewster Lewis kindly sent later.
 - The limit of the distribution is a law that P. Biane, J. Pitman and M. Yor describe in [2].
 
 How the work was made is stated in the Acknowledgments of the paper.
@@ -98,7 +99,7 @@ How the work was made is stated in the Acknowledgments of the paper.
 
 - What is the next term after (pi^2/6) n^2? Simulations suggest (2/3) n log n.
 - Which deck is the worst one? For n = 2 to 8 it has all black cards in one block, with i red cards above them and
-  n - i below. For n = 8 there are four red cards on each side.
+  n - i below (for n = 3 two such decks tie). For n = 8 there are four red cards on each side.
 
 ## References
 
